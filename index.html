@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kebijakan Privasi - JalanKUY!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --navy: #0F1A2C;
+            --navy-light: #162240;
+            --navy-dark: #0a1420;
+            --gold: #D4AF37;
+            --gold-soft: #F3E5AB;
+            --bg: #F5F6FA;
+            --surface: #FFFFFF;
+            --text: #1A202C;
+            --text-muted: #718096;
+            --border: #E2E8F0;
+            --radius: 12px;
+            --shadow: 0 1px 3px rgba(15,26,44,.06), 0 4px 16px rgba(15,26,44,.04);
+            --shadow-hover: 0 2px 8px rgba(15,26,44,.1), 0 8px 24px rgba(15,26,44,.06);
+            --sidebar-w: 260px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── HEADER ── */
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 50%, #1a3358 100%);
+            padding: 60px 24px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212,175,55,.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(212,175,55,.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-logo {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 16px;
+            border-radius: 18px;
+            box-shadow: 0 4px 20px rgba(212,175,55,.3);
+            position: relative;
+            z-index: 1;
+            object-fit: cover;
+        }
+        .hero h1 {
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero h1 span { color: var(--gold); }
+        .hero .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.15rem);
+            color: var(--gold-soft);
+            margin-top: 4px;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+        .hero .date {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 6px 16px;
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 100px;
+            color: rgba(255,255,255,.7);
+            font-size: .85rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── LAYOUT ── */
+        .layout {
+            display: flex;
+            max-width: 1100px;
+            margin: 0 auto;
+            gap: 32px;
+            padding: 32px 24px;
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            position: sticky;
+            top: 24px;
+            width: var(--sidebar-w);
+            flex-shrink: 0;
+            height: fit-content;
+        }
+        .sidebar-inner {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 20px 0;
+            border: 1px solid var(--border);
+        }
+        .sidebar-title {
+            font-size: .75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-muted);
+            padding: 0 20px 12px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 8px;
+        }
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: .88rem;
+            font-weight: 500;
+            transition: all .2s;
+            border-left: 3px solid transparent;
+        }
+        .sidebar a:hover {
+            color: var(--text);
+            background: rgba(15,26,44,.03);
+            border-left-color: var(--gold);
+        }
+        .sidebar .num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: var(--bg);
+            font-size: .75rem;
+            font-weight: 700;
+            color: var(--navy);
+            flex-shrink: 0;
+        }
+        .sidebar a:hover .num { background: var(--gold); color: var(--navy); }
+
+        /* ── MOBILE TOC ── */
+        .mobile-toc {
+            display: none;
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+        .mobile-toc-toggle {
+            width: 100%;
+            padding: 14px 20px;
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: .9rem;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .mobile-toc-toggle svg {
+            transition: transform .3s;
+        }
+        .mobile-toc.open .mobile-toc-toggle svg { transform: rotate(180deg); }
+        .mobile-toc-links {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .3s ease;
+        }
+        .mobile-toc.open .mobile-toc-links { max-height: 400px; }
+        .mobile-toc-links a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 20px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: .88rem;
+            font-weight: 500;
+            border-top: 1px solid var(--border);
+            transition: all .2s;
+        }
+        .mobile-toc-links a:active { background: rgba(15,26,44,.03); }
+
+        /* ── MAIN CONTENT ── */
+        .content { flex: 1; min-width: 0; }
+
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            padding: 28px 32px;
+            margin-bottom: 20px;
+            transition: box-shadow .25s;
+        }
+        .card:hover { box-shadow: var(--shadow-hover); }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .card-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--navy);
+            color: var(--gold);
+            font-size: .85rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        .card-header h2 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.3px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: .95rem;
+            margin-bottom: 12px;
+            line-height: 1.75;
+        }
+        .card p:last-child { margin-bottom: 0; }
+        .card strong { color: var(--text); font-weight: 600; }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin: 8px 0 12px;
+        }
+        .card ul li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: .95rem;
+        }
+        .card ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+
+        .intro-card {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: #fff;
+            border: none;
+        }
+        .intro-card p { color: rgba(255,255,255,.85); }
+        .intro-card strong { color: var(--gold); }
+
+        /* ── BACK TO TOP ── */
+        .back-to-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: var(--gold);
+            color: var(--navy);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(212,175,55,.35);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px);
+            transition: all .3s;
+            z-index: 50;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .back-to-top:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(212,175,55,.45); }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--navy);
+            color: rgba(255,255,255,.6);
+            text-align: center;
+            padding: 32px 24px;
+            font-size: .85rem;
+        }
+        footer strong { color: var(--gold); }
+        footer a { color: var(--gold); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 860px) {
+            .sidebar { display: none; }
+            .mobile-toc { display: block; }
+            .layout { padding: 20px 16px; }
+            .card { padding: 22px 20px; }
+            .hero { padding: 44px 20px 38px; }
+        }
+        @media (max-width: 480px) {
+            .card-header h2 { font-size: 1.02rem; }
+            .card-badge { width: 32px; height: 32px; font-size: .8rem; }
+        }
+
+        /* ── PRINT ── */
+        @media print {
+            .hero { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .sidebar, .mobile-toc, .back-to-top { display: none !important; }
+            .layout { padding: 0; max-width: 100%; }
+            .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+            body { background: #fff; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="hero" id="top">
+        <img class="hero-logo" src="logo app.png" alt="JalanKUY! Logo">
+        <h1>Kebijakan <span>Privasi</span></h1>
+        <p class="subtitle">JalanKUY!</p>
+        <span class="date">Terakhir diperbarui: 17 Juli 2026</span>
+    </header>
+
+    <div class="layout">
+        <!-- SIDEBAR (desktop) -->
+        <aside class="sidebar">
+            <nav class="sidebar-inner">
+                <div class="sidebar-title">Daftar Isi</div>
+                <a href="#section-1"><span class="num">1</span> Informasi yang Kami Kumpulkan</a>
+                <a href="#section-2"><span class="num">2</span> Penggunaan Informasi</a>
+                <a href="#section-3"><span class="num">3</span> Data yang Tidak Kami Kumpulkan</a>
+                <a href="#section-4"><span class="num">4</span> Layanan Pihak Ketiga</a>
+                <a href="#section-5"><span class="num">5</span> Keamanan Data</a>
+                <a href="#section-6"><span class="num">6</span> Perubahan Kebijakan</a>
+                <a href="#section-7"><span class="num">7</span> Hubungi Kami</a>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="content">
+            <!-- Mobile TOC -->
+            <div class="mobile-toc" id="mobileToc">
+                <button class="mobile-toc-toggle" onclick="document.getElementById('mobileToc').classList.toggle('open')">
+                    Daftar Isi
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="mobile-toc-links">
+                    <a href="#section-1">1. Informasi yang Kami Kumpulkan</a>
+                    <a href="#section-2">2. Penggunaan Informasi</a>
+                    <a href="#section-3">3. Data yang Tidak Kami Kumpulkan</a>
+                    <a href="#section-4">4. Layanan Pihak Ketiga</a>
+                    <a href="#section-5">5. Keamanan Data</a>
+                    <a href="#section-6">6. Perubahan Kebijakan</a>
+                    <a href="#section-7">7. Hubungi Kami</a>
+                </div>
+            </div>
+
+            <!-- Intro -->
+            <div class="card intro-card">
+                <p>Kami di <strong>JalanKUY!</strong> berkomitmen untuk melindungi dan menghormati privasi pengguna kami. Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, dan melindungi informasi Anda saat Anda menggunakan aplikasi seluler kami.</p>
+            </div>
+
+            <!-- Section 1 -->
+            <div class="card" id="section-1">
+                <div class="card-header">
+                    <span class="card-badge">1</span>
+                    <h2>Informasi yang Kami Kumpulkan</h2>
+                </div>
+                <p>Aplikasi ini dapat mengumpulkan informasi dasar perangkat untuk mengoptimalkan kinerja sistem. Jika aplikasi memerlukan akses ke fitur sensitif (seperti lokasi atau penyimpanan), kami hanya akan mengaksesnya setelah mendapatkan izin langsung dari Anda.</p>
+                <p>Jenis informasi yang mungkin kami kumpulkan meliputi:</p>
+                <ul>
+                    <li>Informasi dasar perangkat (model, sistem operasi, versi aplikasi)</li>
+                    <li>Data penggunaan aplikasi untuk analisis performa</li>
+                    <li>Informasi yang Anda berikan secara langsung saat menggunakan fitur aplikasi</li>
+                </ul>
+            </div>
+
+            <!-- Section 2 -->
+            <div class="card" id="section-2">
+                <div class="card-header">
+                    <span class="card-badge">2</span>
+                    <h2>Penggunaan Informasi</h2>
+                </div>
+                <p>Setiap informasi yang dikumpulkan digunakan semata-mata untuk:</p>
+                <ul>
+                    <li>Menyediakan dan memelihara fitur utama aplikasi JalanKUY!</li>
+                    <li>Meningkatkan pengalaman dan kenyamanan pengguna</li>
+                    <li>Memantau stabilitas aplikasi dan memperbaiki kendala teknis (<em>bug</em>)</li>
+                    <li>Menganalisis tren penggunaan untuk pengembangan fitur baru</li>
+                </ul>
+            </div>
+
+            <!-- Section 3 (NEW) -->
+            <div class="card" id="section-3">
+                <div class="card-header">
+                    <span class="card-badge">3</span>
+                    <h2>Data yang Tidak Kami Kumpulkan</h2>
+                </div>
+                <p>Kami ingin Anda tahu apa yang <strong>tidak</strong> kami lakukan:</p>
+                <ul>
+                    <li>Kami tidak menjual atau menyewakan data pribadi Anda kepada pihak ketiga mana pun</li>
+                    <li>Kami tidak mengumpulkan data keuangan atau informasi kartu pembayaran</li>
+                    <li>Kami tidak melacak aktivitas Anda di luar aplikasi JalanKUY!</li>
+                    <li>Kami tidak mengumpulkan data dari anak di bawah usia 13 tahun</li>
+                </ul>
+            </div>
+
+            <!-- Section 4 (renumbered) -->
+            <div class="card" id="section-4">
+                <div class="card-header">
+                    <span class="card-badge">4</span>
+                    <h2>Layanan Pihak Ketiga</h2>
+                </div>
+                <p>Aplikasi kami mungkin menggunakan layanan pihak ketiga yang dapat mengumpulkan informasi yang digunakan untuk mengidentifikasi Anda. Berikut adalah beberapa layanan pihak ketiga yang mungkin kami gunakan:</p>
+                <ul>
+                    <li><strong>Google Play Services</strong> &mdash; untuk layanan inti Android</li>
+                    <li><strong>Firebase</strong> &mdash; untuk analitik dan notifikasi</li>
+                </ul>
+                <p>Kebijakan privasi dari penyedia layanan pihak ketiga tersebut dapat diakses melalui kebijakan resmi masing-masing penyedia.</p>
+            </div>
+
+            <!-- Section 5 -->
+            <div class="card" id="section-5">
+                <div class="card-header">
+                    <span class="card-badge">5</span>
+                    <h2>Keamanan Data</h2>
+                </div>
+                <p>Kami sangat menghargai kepercayaan Anda dalam memberikan informasi kepada kami, oleh karena itu kami berupaya menggunakan cara yang dapat diterima secara komersial untuk melindunginya. Namun perlu diingat bahwa tidak ada metode transmisi melalui internet, atau metode penyimpanan elektronik yang 100% aman dan andal.</p>
+            </div>
+
+            <!-- Section 6 -->
+            <div class="card" id="section-6">
+                <div class="card-header">
+                    <span class="card-badge">6</span>
+                    <h2>Perubahan pada Kebijakan Privasi Ini</h2>
+                </div>
+                <p>Kami dapat memperbarui Kebijakan Privasi kami dari waktu ke waktu. Setiap perubahan akan dipublikasikan di halaman ini dengan tanggal pembaruan yang tertera di bagian atas. Dengan demikian, Anda disarankan untuk meninjau halaman ini secara berkala untuk melihat adanya perubahan.</p>
+            </div>
+
+            <!-- Section 7 -->
+            <div class="card" id="section-7">
+                <div class="card-header">
+                    <span class="card-badge">7</span>
+                    <h2>Hubungi Kami</h2>
+                </div>
+                <p>Jika Anda memiliki pertanyaan, saran, atau keluhan tentang Kebijakan Privasi kami, jangan ragu untuk menghubungi kami melalui:</p>
+                <ul>
+                    <li>Email developer yang tertera di Google Play Store</li>
+                    <li>Halaman dukungan aplikasi JalanKUY! di Google Play Store</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 <strong>JalanKUY!</strong> All rights reserved.</p>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0})" aria-label="Kembali ke atas">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+
+    <script>
+        // Back to top visibility
+        const btn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            btn.classList.toggle('visible', window.scrollY > 300);
+        });
+
+        // Close mobile TOC when clicking a link
+        document.querySelectorAll('.mobile-toc-links a').forEach(a => {
+            a.addEventListener('click', () => {
+                document.getElementById('mobileToc').classList.remove('open');
+            });
+        });
+    </script>
+</body>
+</html>
